@@ -1,0 +1,48 @@
+import streamlit as st
+import pandas as pd
+
+st.title("ParentPause 🌴")
+st.subheader("Travel & Holiday Deals for Single Parents")
+
+# Holiday Deals
+deals = pd.DataFrame({
+    'Destination': ['Spain', 'Italy'],
+    'Villa': ['Sunny Villa', 'Ocean View'],
+    'Price (£)': [1200, 1500],
+    'All-Inclusive': ['Yes', 'No'],
+    'Single Parent Friendly': ['Yes', 'Yes']
+})
+st.data_editor(deals)
+
+# Villa Locations
+villas = pd.DataFrame({
+    'Villa Name': ['Sunny Villa', 'Ocean View'],
+    'Location': ['Costa Brava', 'Amalfi Coast'],
+    'Facilities': ['Pool, Wi-Fi', 'Pool, Sea View'],
+    'Accessible for Disabled': ['Yes', 'Yes']
+})
+st.data_editor(villas)
+
+# Reviews
+reviews = pd.DataFrame({
+    'User': ['Alice', 'John'],
+    'Destination': ['Spain', 'Italy'],
+    'Review': ['Amazing experience!', 'Kids loved it!'],
+    'Rating (1-5)': [5, 4]
+})
+st.data_editor(reviews)
+
+# All-Inclusive Packages
+packages = pd.DataFrame({
+    'Package Name': ['Family Fun Pack', 'Romantic Escape'],
+    'Destination': ['Spain', 'Italy'],
+    'Price (£)': [1800, 2000],
+    'Includes': ['Meals, Activities, Transport', 'Meals, Wine, Spa']
+})
+st.data_editor(packages)
+
+# Travel Tips
+st.header("Travel Tips & Ideas")
+user_input = st.text_input("Ask for travel tips or suggestions:")
+if user_input:
+    st.write(f"Tip for: {user_input} (AI suggestions will go here)")
